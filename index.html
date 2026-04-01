@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baba Book Depot - Premium Stationery</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind CSS (CDN for standalone run) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563EB",
+                        accent: "#F59E0B",
+                        creative: "#EF4444",
+                        highlight: "#22C55E",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'spin-slow': 'spin 30s linear infinite',
+                        'spin-slow-reverse': 'spin 30s linear infinite reverse',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        body {
+            min-width: 320px;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-gray-900 bg-slate-50">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <span
+                    class="text-2xl font-poppins font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">Baba
+                    Book Depot</span>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home"
+                        class="font-inter text-gray-700 hover:text-primary transition-colors relative group font-medium">Home
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#products"
+                        class="font-inter text-gray-700 hover:text-primary transition-colors relative group font-medium">Products
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about"
+                        class="font-inter text-gray-700 hover:text-primary transition-colors relative group font-medium">About
+                        Us
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact"
+                        class="font-inter text-gray-700 hover:text-primary transition-colors relative group font-medium">Contact
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="https://wa.me/918085618889" target="_blank"
+                        class="px-5 py-2.5 rounded-full bg-highlight text-white font-medium hover:bg-green-600 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">WhatsApp
+                        Us</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl overflow-hidden">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home"
+                    class="mobile-link block text-base font-medium text-gray-700 hover:text-primary">Home</a>
+                <a href="#products"
+                    class="mobile-link block text-base font-medium text-gray-700 hover:text-primary">Products</a>
+                <a href="#about" class="mobile-link block text-base font-medium text-gray-700 hover:text-primary">About
+                    Us</a>
+                <a href="#contact"
+                    class="mobile-link block text-base font-medium text-gray-700 hover:text-primary">Contact</a>
+                <a href="https://wa.me/918085618889" target="_blank"
+                    class="block w-full text-center py-3 rounded-md font-medium text-white bg-highlight hover:bg-green-600">Order
+                    on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-slate-50">
+        <!-- Background blobs -->
+        <div
+            class="absolute top-20 -left-20 w-72 h-72 bg-primary/30 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob">
+        </div>
+        <div
+            class="absolute top-40 -right-20 w-72 h-72 bg-accent/30 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute -bottom-8 left-40 w-72 h-72 bg-creative/30 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-4000">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="flex-1 text-center lg:text-left pt-10 lg:pt-0 fade-in-up">
+                    <div
+                        class="inline-block px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-sm border border-gray-200 text-primary font-medium text-sm mb-6">
+                        🎉 Open Since 1994</div>
+                    <h1
+                        class="text-5xl lg:text-7xl font-nunito font-extrabold text-gray-900 leading-tight mb-6 tracking-tight">
+                        Baba Book <span class="text-primary relative inline-block">Depot<img
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q 50 0 100 15' fill='none' stroke='%23EF4444' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+                                class="absolute -bottom-2 left-0 w-full" alt="line"></span></h1>
+                    <p class="text-xl lg:text-2xl text-gray-700 font-medium mb-4">All School & Office Stationery<br>in
+                        One Place.</p>
+                    <p class="text-gray-500 text-lg mb-10 max-w-xl mx-auto lg:mx-0 font-inter font-light">We provide the
+                        highest quality stationery. Serving Amarwara with trusted quality and honest service.</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/918085618889" target="_blank"
+                            class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-full font-bold text-lg hover:bg-blue-700 hover:shadow-xl transition-all transform flex items-center justify-center gap-2">Order
+                            on WhatsApp</a>
+                        <a href="#products"
+                            class="w-full sm:w-auto px-8 py-4 bg-white text-gray-800 rounded-full font-bold text-lg hover:bg-gray-50 border border-gray-200 transition-all flex items-center justify-center gap-2">View
+                            Products <i data-lucide="chevron-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="flex-1 relative w-full max-w-md lg:max-w-xl fade-in-up" style="transition-delay: 200ms;">
+                    <div
+                        class="relative pt-[100%] rounded-[30%_70%_70%_30%/30%_30%_70%_70%] shadow-[0_20px_50px_rgba(37,99,235,0.2)] bg-gradient-to-tr from-blue-100 to-white overflow-hidden border-8 border-white p-2 animate-spin-slow">
+                        <div
+                            class="absolute inset-0 rounded-[30%_70%_70%_30%/30%_30%_70%_70%] overflow-hidden animate-spin-slow-reverse">
+                            <img src="/images/hero_stationery.png" alt="Stationery"
+                                class="absolute inset-0 w-full h-full object-cover scale-110">
+                        </div>
+                    </div>
+                    <!-- Badges -->
+                    <div
+                        class="absolute top-10 -left-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center gap-3 transform -translate-y-4 animate-[bounce_4s_infinite]">
+                        <div class="bg-orange-100 p-2 rounded-full text-accent"><i data-lucide="backpack"></i></div>
+                        <span class="font-bold text-gray-800 hidden sm:block">School Bags</span>
+                    </div>
+                    <div
+                        class="absolute bottom-10 -right-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 flex items-center gap-3 transform translate-y-4 animate-[bounce_5s_infinite_reverse]">
+                        <div class="bg-red-100 p-2 rounded-full text-creative"><i data-lucide="palette"></i></div>
+                        <span class="font-bold text-gray-800 hidden sm:block">Art Supplies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 bg-white fade-in-up" id="categories">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-nunito font-bold text-gray-900 mb-4 tracking-tight">Shop by
+                    Category</h2>
+                <div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <!-- Grid implemented via JS for cleaner code -->
+            <div id="category-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-24 bg-gray-50 fade-in-up" id="products">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-nunito font-bold text-gray-900 mb-4 tracking-tight">Our
+                        Bestsellers</h2>
+                    <div class="h-1.5 w-24 bg-accent rounded-full"></div>
+                </div>
+                <a href="https://wa.me/918085618889"
+                    class="text-primary font-medium hover:underline flex items-center mt-4 md:mt-0">View full catalog <i
+                        data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></a>
+            </div>
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="py-16 bg-white overflow-hidden border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+            <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Trusted Brands We Deal In</p>
+        </div>
+        <div class="relative flex overflow-x-hidden">
+            <div id="brands-container" class="animate-marquee whitespace-nowrap flex items-center shrink-0"></div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section class="py-24 bg-white relative overflow-hidden fade-in-up" id="about">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-blue-50/50 transform -skew-x-12 hidden lg:block origin-top">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2 relative">
+                <div class="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="/images/shop_interior.png" class="w-full h-full object-cover" alt="Shop Interior">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <p class="font-bold text-2xl text-shadow">Baba Book Depot</p>
+                        <p class="flex items-center text-sm"><i data-lucide="map-pin" class="w-4 h-4 mr-1"></i> New Bus
+                            Stand, Amarwara</p>
+                    </div>
+                </div>
+                <div
+                    class="absolute -bottom-8 -right-8 w-32 h-32 bg-primary rounded-full flex items-center justify-center shadow-xl border-4 border-white animate-[spin_20s_linear_infinite]">
+                    <div class="text-white text-center font-bold absolute animate-[spin_20s_linear_infinite_reverse]">
+                        <span class="block text-3xl leading-none">30</span><span
+                            class="block text-[10px] uppercase tracking-wider">Years of Trust</span>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl md:text-5xl font-nunito font-bold text-gray-900 mb-6 tracking-tight">Your Trusted
+                    Source Since 1994</h2>
+                <p class="text-lg text-gray-600 mb-6 font-inter leading-relaxed">Located in the heart of Amarwara at the
+                    New Bus Stand, Baba Book Depot has been serving students, professionals, and artists for three
+                    decades. We are renowned for our honesty, top-quality products, and unbroken customer trust.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Maps -->
+    <section class="py-24 bg-gray-900 text-white fade-in-up" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-nunito font-bold mb-4 tracking-tight">Visit Our Store</h2>
+                <div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div
+                class="flex flex-col lg:flex-row bg-gray-800/50 backdrop-blur-lg border border-gray-700 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="w-full lg:w-2/5 p-10 lg:p-12">
+                    <h3 class="text-2xl font-bold font-poppins mb-8 text-blue-400">Contact Details</h3>
+                    <div class="space-y-8">
+                        <div class="flex">
+                            <div class="bg-gray-700/50 p-3 rounded-full mr-4"><i data-lucide="map-pin"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-300">Address</h4>
+                                <p>New Bus Stand, Amarwara<br>480221</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="bg-gray-700/50 p-3 rounded-full mr-4"><i data-lucide="phone"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-300">Phone</h4>
+                                <p>+91 80856 18889</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <a href="https://www.instagram.com/baba_book_depot?igsh=aG11dng5YWFpaW94" target="_blank" rel="noopener noreferrer" class="bg-gray-700/50 p-3 rounded-full mr-4 hover:bg-pink-500 transition-colors text-white block h-fit cursor-pointer">
+                                <i data-lucide="instagram"></i>
+                            </a>
+                            <div>
+                                <h4 class="font-semibold text-gray-300">Socials</h4>
+                                <a href="https://www.instagram.com/baba_book_depot?igsh=aG11dng5YWFpaW94" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-pink-300 hover:underline transition-colors block mt-0.5">@baba_book_depot</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-3/5 min-h-[400px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3664.125740620883!2d79.165196675312!3d22.29692317968847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397fe3acd6bb05bb%3A0x8614aa2b4143503b!2sBaba%20Book%20Depot!5e0!3m2!1sen!2sin!4v1711961234567!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918085618889"
+        class="fixed bottom-6 right-6 z-50 bg-highlight p-4 rounded-full text-white shadow-[0_4px_20px_rgba(34,197,94,0.4)] hover:scale-110 transition-transform flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+        <span class="absolute w-full h-full rounded-full bg-highlight opacity-40 animate-ping -z-10"></span>
+    </a>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                nav.classList.remove('bg-transparent', 'py-6');
+            } else {
+                nav.classList.add('bg-transparent', 'py-6');
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+            }
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // categories rendering
+        const cats = [
+            { name: 'Notebooks', icon: 'book-open', colors: 'bg-blue-50 text-blue-600 border-blue-100' },
+            { name: 'Pens & Pencils', icon: 'pencil', colors: 'bg-orange-50 text-orange-600 border-orange-100' },
+            { name: 'School Bags', icon: 'backpack', colors: 'bg-green-50 text-green-600 border-green-100' },
+            { name: 'Art Supplies', icon: 'palette', colors: 'bg-red-50 text-red-600 border-red-100' },
+            { name: 'Office Supplies', icon: 'paperclip', colors: 'bg-purple-50 text-purple-600 border-purple-100' },
+            { name: 'Files', icon: 'folder-open', colors: 'bg-teal-50 text-teal-600 border-teal-100' },
+            { name: 'Exam Material', icon: 'file-text', colors: 'bg-pink-50 text-pink-600 border-pink-100' },
+            { name: 'Desk Accessories', icon: 'archive', colors: 'bg-yellow-50 text-yellow-600 border-yellow-100' },
+        ];
+        document.getElementById('category-grid').innerHTML = cats.map(c =>
+            `<div class="flex flex-col items-center justify-center p-8 rounded-3xl border border-transparent shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer ${c.colors}">
+                <i data-lucide="${c.icon}" class="w-10 h-10 mb-4 hover:scale-110 transition-transform"></i>
+                <h3 class="font-poppins font-bold">${c.name}</h3>
+            </div>`
+        ).join('');
+        lucide.createIcons();
+
+        // products rendering
+        const prods = [
+            { name: 'Premium Geometry Box', img: 'pens.png', cat: 'Pens & Pencils' },
+            { name: 'Artist Watercolor Set', img: 'art.png', cat: 'Art Supplies' },
+            { name: 'Student Backpack', img: 'bags.png', cat: 'School Bags' },
+            { name: 'Hardcover Notebooks', img: 'notebooks.png', cat: 'Notebooks' },
+            { name: 'Office Organizers', img: 'files.png', cat: 'Files' },
+            { name: 'Desk Essentials', img: 'office.png', cat: 'Office Supplies' },
+        ];
+        document.getElementById('product-grid').innerHTML = prods.map(p =>
+            `<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group border border-gray-100">
+                <div class="relative h-64 bg-gray-100 p-6 flex justify-center items-center overflow-hidden">
+                    <img src="/images/${p.img}" class="max-w-full max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" alt="${p.name}">
+                    <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-gray-600 uppercase tracking-wider">${p.cat}</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold font-poppins mb-2">${p.name}</h3>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-sm text-gray-500">Contact for price</span>
+                        <a href="https://wa.me/918085618889" class="bg-highlight text-white p-3 rounded-full hover:bg-green-600 shadow-md"><i data-lucide="shopping-bag" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>`
+        ).join('');
+        lucide.createIcons();
+
+        // Brands rendering
+        const brands = ['Doms', 'Apsara', 'Natraj', 'Win', 'Flair', 'Todays', 'Montex', 'Reynolds', 'Shape', 'Classmate', 'Cello'];
+        document.getElementById('brands-container').innerHTML = [...brands, ...brands].map(b =>
+            `<div class="mx-12 text-2xl md:text-4xl font-black font-poppins text-gray-300 hover:text-primary transition-colors cursor-pointer select-none">${b}</div>`
+        ).join('');
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
